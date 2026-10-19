@@ -1,5 +1,5 @@
 {
-  "repository": "subactor/uriprocess",
+  "repository": "dockuri/uriprocess",
   "requiredChecks": [
     {
       "name": "governance / remote lifecycle",
