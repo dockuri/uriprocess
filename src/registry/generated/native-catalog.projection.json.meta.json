@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:71619fddbaca31bf58ec036a9d885111d3dfb6f8802ac24699bfd712dfa8a675",
+  "entryCount": 9,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:32a7ac320e1b6fcfdc5f9b1c1d3756ff853c02daea6f97bfd77797b51646e5aa",
+      "format": "toon@1",
+      "path": "src/registry/generated/native-catalog.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "NATIVE_CATALOG_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:d227f9b58be816ffa726a865da5a1199663757d7b37a1d740ce4b0e5cf7dd8fb",
+  "source": "src/registry/native-catalog.registry.policy",
+  "specSha256": "sha256:52ead12ad3816c7e81293b7e06b5fc543d2e015d80cacc0f92c8fa39d2c0769c",
+  "target": "src/registry/generated/native-catalog.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.registry/connectors/v1"
+}

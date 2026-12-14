@@ -1,0 +1,11 @@
+# wellmanifest.registry/toon@1 projection=NATIVE_CATALOG_V1 schema=wellmanifest.registry/connectors/v1
+entries[9]{id,uri,source_kind,effects}:
+  approved-recipient-email,email://approved-recipients/message/command/send,connector,read
+  platform-uri-blueprints,repo://workspace/uri-blueprints/communications/command/implement,connector,read
+  subactor-account-twin,twin://subactor/account/query/combinations,connector,read
+  subactor-credential-harvest,hub://host/credential/command/harvest,connector,read
+  subactor-llm-account-hub,llm-account://host/bindings/query,connector,read
+  subactor-managed-tunnel,tunnel://host/outbound/query/preflight,connector,read
+  subactor-secret-intake,browser://host/secret-intake/command/request,connector,read
+  subactor-ticket-lifecycle,planfile://subactor/tickets/command/reconcile-lifecycle,connector,read
+  subactor-twin-map,twin://plesk/map/query/attestation,connector,read
