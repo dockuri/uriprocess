@@ -1,0 +1,36 @@
+DOCUMENT URIPROCESS_NATIVE_CATALOG_REGISTRY
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 compilation for dockuri/uriprocess native-catalog packages"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE URIPROCESS_NATIVE_CATALOG
+  KIND = "connector"
+  ADAPTER = "uriprocess-native-catalog@v1"
+  ROOTS = ["native-catalog.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION NATIVE_CATALOG_V1
+  SCHEMA = "wellmanifest.registry/connectors/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "src/registry/generated/native-catalog.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["id"]
+END
+
+RULE URIPROC-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE TARGET = NATIVE_CATALOG_V1
+DO RECORD REASON = "SECRET_OR_SYMLINK_FORBIDDEN"
+
+RULE URIPROC-INC-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.ID != ""
+DO INCLUDE TARGET = NATIVE_CATALOG_V1 TAG = "source:uriprocess-native"
+
+ASSERT UNIQUE(NATIVE_CATALOG_V1, "id")
+ASSERT COUNT(NATIVE_CATALOG_V1) >= 1
+ASSERT ALL_HAVE(NATIVE_CATALOG_V1, ["source_id", "content_sha256", "id", "uri"])
